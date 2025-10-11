@@ -52,7 +52,8 @@ class ConversionRequest(BaseModel):
     flavor: Literal["powercenter", "imx"] = "powercenter"
     skip_llm: bool = False
     llm_model: Optional[str] = None
-    llm_provider: Optional[Literal["openai", "triton", "stub"]] = None
+    llm_provider: Optional[Literal["openai", "triton", "anthropic", "gemini", "stub"]] = None
+    target_platform: Optional[Literal["snowflake", "bigquery", "spark"]] = "snowflake"
 
 
 class ConversionResponse(BaseModel):
@@ -83,6 +84,7 @@ def _run_powercenter(
     skip_llm: bool,
     llm_model: Optional[str],
     llm_provider: Optional[str],
+    target_platform: Optional[str] = "snowflake",
 ) -> dict:
     """Process PowerCenter XML export"""
     metadata_dir, graph_dir, models_dir = _ensure_dirs(output_dir)
@@ -104,10 +106,10 @@ def _run_powercenter(
         return result
 
     specs = plan_powercenter_models(json_path, graph_path)
-    client = PowercenterLLMClient(model=llm_model, provider=llm_provider)
+    client = PowercenterLLMClient(model=llm_model, provider=llm_provider, target_platform=target_platform)
     generated = generate_powercenter_models(specs, client, models_dir)
     result["models_generated"] = len(generated)
-    LOGGER.info("Generated %d PowerCenter-derived dbt models", len(generated))
+    LOGGER.info("Generated %d PowerCenter-derived dbt models for %s", len(generated), target_platform)
 
     report_path = output_dir / "reports" / f"{xml_path.stem}_powercenter_report.md"
     generate_powercenter_report(xml_path, models_dir, report_path)
@@ -178,6 +180,7 @@ async def convert_xml(
     skip_llm: bool = False,
     llm_model: Optional[str] = None,
     llm_provider: Optional[str] = None,
+    target_platform: str = "snowflake",
 ):
     """
     Convert an Informatica XML export to DBT models
@@ -186,7 +189,8 @@ async def convert_xml(
     - **flavor**: Type of export - 'powercenter' or 'imx' (default: powercenter)
     - **skip_llm**: Skip LLM model generation, only create metadata/graphs (default: false)
     - **llm_model**: Override the LLM model identifier
-    - **llm_provider**: LLM backend provider - 'openai', 'triton', or 'stub'
+    - **llm_provider**: LLM backend provider - 'openai', 'triton', 'anthropic', 'gemini', or 'stub'
+    - **target_platform**: Target SQL platform - 'snowflake', 'bigquery', or 'spark' (default: snowflake)
     """
     # Validate file extension
     if not file.filename.endswith(('.xml', '.xmt')):
@@ -197,10 +201,17 @@ async def convert_xml(
         raise HTTPException(status_code=400, detail="Flavor must be 'powercenter' or 'imx'")
 
     # Validate llm_provider if provided
-    if llm_provider and llm_provider not in ["openai", "triton", "stub"]:
+    if llm_provider and llm_provider not in ["openai", "triton", "anthropic", "gemini", "stub"]:
         raise HTTPException(
             status_code=400,
-            detail="LLM provider must be 'openai', 'triton', or 'stub'",
+            detail="LLM provider must be 'openai', 'triton', 'anthropic', 'gemini', or 'stub'",
+        )
+
+    # Validate target_platform
+    if target_platform not in ["snowflake", "bigquery", "spark"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Target platform must be 'snowflake', 'bigquery', or 'spark'",
         )
 
     # Generate unique job ID
@@ -227,7 +238,7 @@ async def convert_xml(
     try:
         # Run conversion based on flavor
         if flavor == "powercenter":
-            result = _run_powercenter(xml_path, output_dir, skip_llm, llm_model, llm_provider)
+            result = _run_powercenter(xml_path, output_dir, skip_llm, llm_model, llm_provider, target_platform)
         else:
             result = _run_imx(xml_path, output_dir, skip_llm, llm_model)
 

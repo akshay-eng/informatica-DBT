@@ -7,7 +7,7 @@ from typing import Any, Dict, Optional
 
 import dotenv
 
-from .powercenter_llm_prompts import POWERCENTER_SYSTEM_PROMPT
+from .powercenter_llm_prompts import get_platform_specific_prompt
 
 dotenv.load_dotenv()
 
@@ -26,12 +26,14 @@ class TritonPowercenterLLMClient:
         self,
         model: Optional[str] = None,
         *,
+        target_platform: Optional[str] = None,
         temperature: Optional[float] = None,
         top_p: Optional[float] = None,
         request_output_len: Optional[int] = None,
     ) -> None:
         self._available = Credentials is not None and TritonInference is not None
         self._model = model or os.getenv("TRITON_MODEL", os.getenv("POWERCENTER_TRITON_MODEL", "accuracy"))
+        self._target_platform = target_platform or "snowflake"
         self._temperature = (
             float(temperature)
             if temperature is not None
@@ -76,8 +78,11 @@ class TritonPowercenterLLMClient:
                 "notes": "Stub suggestion only",
             }
 
+        # Get platform-specific system prompt
+        system_prompt = get_platform_specific_prompt(self._target_platform)
+
         prompt = [
-            {"role": "system", "content": POWERCENTER_SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {
                 "role": "user",
                 "content": json.dumps(

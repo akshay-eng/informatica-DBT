@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 
 import dotenv
 
-from .powercenter_llm_prompts import POWERCENTER_SYSTEM_PROMPT
+from .powercenter_llm_prompts import get_platform_specific_prompt
 
 dotenv.load_dotenv()
 
@@ -19,8 +19,9 @@ except ImportError:  # pragma: no cover
 class OpenAIPowercenterLLMClient:
     """OpenAI-backed implementation for PowerCenter SQL generation."""
 
-    def __init__(self, model: Optional[str] = None) -> None:
+    def __init__(self, model: Optional[str] = None, target_platform: Optional[str] = None) -> None:
         self._model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self._target_platform = target_platform or "snowflake"
         api_key = os.getenv("OPENAI_API_KEY")
         if api_key and OpenAI is not None:
             self._client = OpenAI(api_key=api_key)
@@ -38,8 +39,11 @@ class OpenAIPowercenterLLMClient:
                 "notes": "Stub suggestion only",
             }
 
+        # Get platform-specific system prompt
+        system_prompt = get_platform_specific_prompt(self._target_platform)
+
         messages = [
-            {"role": "system", "content": POWERCENTER_SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {
                 "role": "user",
                 "content": json.dumps(

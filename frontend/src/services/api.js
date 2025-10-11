@@ -24,6 +24,7 @@ export const convertXMLFile = async (file, options = {}) => {
   if (options.skip_llm !== undefined) params.append('skip_llm', options.skip_llm);
   if (options.llm_model) params.append('llm_model', options.llm_model);
   if (options.llm_provider) params.append('llm_provider', options.llm_provider);
+  if (options.target_platform) params.append('target_platform', options.target_platform);
 
   const response = await api.post(`/convert?${params.toString()}`, formData, {
     headers: {

@@ -5,9 +5,11 @@ from typing import Any, Dict, Optional
 
 from .powercenter_llm_open_ai import OpenAIPowercenterLLMClient
 from .powercenter_llm_triton import TritonPowercenterLLMClient
+from .powercenter_llm_anthropic import AnthropicPowercenterLLMClient
+from .powercenter_llm_gemini import GeminiPowercenterLLMClient
 
 _DEFAULT_PROVIDER = "openai"
-_ALLOWED_PROVIDERS = {"openai", "triton", "stub"}
+_ALLOWED_PROVIDERS = {"openai", "triton", "anthropic", "gemini", "stub"}
 
 
 class PowercenterLLMClient:
@@ -18,6 +20,7 @@ class PowercenterLLMClient:
         model: Optional[str] = None,
         *,
         provider: Optional[str] = None,
+        target_platform: Optional[str] = None,
         temperature: Optional[float] = None,
         top_p: Optional[float] = None,
         request_output_len: Optional[int] = None,
@@ -29,15 +32,22 @@ class PowercenterLLMClient:
             )
 
         self.provider = provider_name
+        self.target_platform = target_platform or "snowflake"
+
         if provider_name == "triton":
             self._client = TritonPowercenterLLMClient(
                 model=model,
+                target_platform=self.target_platform,
                 temperature=temperature,
                 top_p=top_p,
                 request_output_len=request_output_len,
             )
         elif provider_name == "openai":
-            self._client = OpenAIPowercenterLLMClient(model=model)
+            self._client = OpenAIPowercenterLLMClient(model=model, target_platform=self.target_platform)
+        elif provider_name == "anthropic":
+            self._client = AnthropicPowercenterLLMClient(model=model, target_platform=self.target_platform)
+        elif provider_name == "gemini":
+            self._client = GeminiPowercenterLLMClient(model=model, target_platform=self.target_platform)
         else:  # stub
             self._client = None
 

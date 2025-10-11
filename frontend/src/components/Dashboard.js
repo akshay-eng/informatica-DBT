@@ -19,7 +19,8 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
   const [conversionSettings, setConversionSettings] = useState({
     flavor: 'powercenter',
     skip_llm: false,
-    llm_provider: 'openai'
+    llm_provider: 'openai',
+    target_platform: 'snowflake'
   });
   const [workflowStage, setWorkflowStage] = useState(-1);
   const [workflowStages, setWorkflowStages] = useState([]);
@@ -371,8 +372,30 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
                       } border disabled:opacity-50`}
                     >
                       <option value="openai">OpenAI</option>
+                      <option value="anthropic">Anthropic Claude</option>
+                      <option value="gemini">Google Gemini</option>
                       <option value="triton">Triton</option>
                       <option value="stub">Stub (Testing)</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className={`block text-xs ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                      Target Platform
+                    </label>
+                    <select
+                      value={conversionSettings.target_platform}
+                      onChange={(e) => setConversionSettings({...conversionSettings, target_platform: e.target.value})}
+                      disabled={conversionSettings.skip_llm}
+                      className={`w-full px-3 py-2 rounded-lg text-sm ${
+                        darkMode
+                          ? 'bg-slate-700 text-gray-200 border-slate-600'
+                          : 'bg-white text-gray-800 border-gray-300'
+                      } border disabled:opacity-50`}
+                    >
+                      <option value="snowflake">Snowflake</option>
+                      <option value="bigquery">Google BigQuery</option>
+                      <option value="spark">Apache Spark</option>
                     </select>
                   </div>
 
