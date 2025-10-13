@@ -24,6 +24,8 @@ def convert_powercenter_to_json(xml_path: Path, output_dir: Path) -> Path:
 
     # Collect transformations with their fields and attributes
     transformations = []
+
+    # Collect regular TRANSFORMATION elements
     for trans_elem in root.iter("TRANSFORMATION"):
         trans = {k.lower(): v for k, v in trans_elem.attrib.items()}
 
@@ -47,6 +49,34 @@ def convert_powercenter_to_json(xml_path: Path, output_dir: Path) -> Path:
         for meta_elem in trans_elem.findall("METADATAEXTENSION"):
             attr_name = meta_elem.get("NAME")
             attr_value = meta_elem.get("VALUE")
+            if attr_name and attr_value:
+                attributes[attr_name] = attr_value
+
+        if attributes:
+            trans["attributes"] = attributes
+
+        transformations.append(trans)
+
+    # Collect SOURCEQUAL elements (Source Qualifiers)
+    for sq_elem in root.iter("SOURCEQUAL"):
+        trans = {k.lower(): v for k, v in sq_elem.attrib.items()}
+        # Set type to "Source Qualifier" if not already set
+        if "type" not in trans:
+            trans["type"] = "Source Qualifier"
+
+        # Collect transformation fields
+        fields = []
+        for field_elem in sq_elem.findall("TRANSFORMFIELD"):
+            field = {k.lower(): v for k, v in field_elem.attrib.items()}
+            fields.append(field)
+        if fields:
+            trans["fields"] = fields
+
+        # Collect table attributes
+        attributes = {}
+        for attr_elem in sq_elem.findall("TABLEATTRIBUTE"):
+            attr_name = attr_elem.get("NAME")
+            attr_value = attr_elem.get("VALUE")
             if attr_name and attr_value:
                 attributes[attr_name] = attr_value
 

@@ -40,10 +40,20 @@ def plan_models(json_path: Path, graph_path: Path) -> List[ModelSpec]:
         specs.append(ModelSpec(name=model_name, layer="staging", context=context, template=template))
 
     # Intermediate models per transformation node
+    # Include ALL transformation types that perform business logic
+    SUPPORTED_TRANSFORMATION_TYPES = {
+        "expression", "aggregator", "filter", "joiner", "lookup", "lookup procedure",
+        "router", "sorter", "rank", "union", "normalizer", "sequence generator",
+        "update strategy", "source qualifier", "custom transformation", "sql transformation",
+        "stored procedure", "external procedure", "java transformation", "transaction control"
+    }
+
     for node in graph.get("nodes", []):
         attributes = node.get("attributes", {})
         trans_type = (attributes.get("type") or attributes.get("transformation_type") or "").lower()
-        if trans_type in {"expression", "update strategy", "router", "aggregator", "lookup procedure", "sorter", "source qualifier", "custom transformation"}:
+
+        # Generate intermediate models for all supported transformation types
+        if trans_type in SUPPORTED_TRANSFORMATION_TYPES:
             model_name = f"int_{_slug(node.get('id', 'node'))}"
             context = {
                 "transformation": attributes,
