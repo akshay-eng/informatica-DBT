@@ -1,0 +1,323 @@
+PowerCenter ➜ dbt Conversion Playbook (Gen AI Framework Edition)
+===============================================================
+
+Purpose: guide even low-context LLMs through Informatica PowerCenter XML to dbt SQL conversions while using the tooling illustrated in `gen_ai_framework_demo.ipynb`. Follow the sections in order. Do not skip steps.
+
+Pre-flight Responsibilities
+---------------------------
+- Data custody stays with the project team; the framework stores nothing. Persist outputs yourself.
+- When a use case advances beyond feasibility into POC, re-engage the Gen AI platform owners (Igor Kroupnick) to register it formally.
+
+0. Required Assets
+------------------
+- PowerCenter export: `powercenter_informatica_sample.xml`
+- dbt templates: everything under `output/models/`
+- Gen AI quickstart notebook: `gen_ai_framework_demo.ipynb`
+- Environment variables: see `.env` in the repo root (`TOKEN`, `KEY`, `USER_NAME`, `GROUP`, optional schema/user overrides for dbt)
+
+1. Gen AI Framework Setup
+-------------------------
+1. Install packages exactly as shown in the notebook:
+   - `pip install gen_ai_framework[full]`
+   - `pip install dotenv prettytable nest_asyncio`
+   - `import nest_asyncio; nest_asyncio.apply()` when running batch inference inside notebooks.
+2. Load credentials from `.env`:
+   - `from dotenv import load_dotenv; load_dotenv()`
+   - Ensure `TOKEN`, `KEY`, `USER_NAME`, `GROUP` exist; raise an error if any are missing.
+3. Create a reusable credentials object:
+   - ```
+     from gen_ai_framework.auth.credentials import Credentials
+     credentials = Credentials(
+         token=os.getenv("TOKEN"),
+         key=os.getenv("KEY"),
+         user=os.getenv("USER_NAME"),
+         group=os.getenv("GROUP"),
+         environment="prod",
+     )
+     ```
+
+2. Core LLM Inference Patterns
+------------------------------
+- Model discovery: `TritonInference().get_model_list()` returns live models; display with `PrettyTable`. Friendly aliases: `"accuracy"` → llama3.3-70B, `"embeddings"` → nv-embed-v2.
+- Single prompt call:
+  - ```
+    from gen_ai_framework.inference.triton_inference import TritonInference
+    triton = TritonInference()
+    response = triton.llm_predict(
+        credentials,
+        model="accuracy",  # or explicit model name
+        prompt="Plain string question",
+        temperature=0.7,
+    )
+    ```
+- Chat-formatted prompt: pass a list of `{ "role": "...", "content": "..." }` dictionaries.
+- Batch questions: use `triton.llm_batch_predict(credentials=credentials, model="accuracy", prompt_list=[...])`. `nest_asyncio` must be applied in notebooks first.
+- Always capture both `response["response"]` and token counts for logging.
+
+2A. Example Requests & Responses
+--------------------------------
+- **Single LLM call**
+  - Request:
+    ```
+    triton.llm_predict(
+        credentials,
+        model="accuracy",
+        prompt="What is the capital of Canada?",
+        temperature=0.7,
+    )
+    ```
+  - Response (abridged):
+    ```
+    {
+        "response": "The capital of Canada is Ottawa.",
+        "input_token_length": 42,
+        "output_token_length": 49,
+        "model": "llama3.3-70B-tensorrtllm"
+    }
+    ```
+- **Chat-style call**
+  - Request:
+    ```
+    chat = [
+        {"role": "user", "content": "List two key PowerCenter transformations."},
+    ]
+    triton.llm_predict(credentials, model="accuracy", prompt=chat, temperature=0.3)
+    ```
+  - Response excerpt:
+    ```
+    {
+        "response": "Two common transformations are Expression and Lookup..."
+    }
+    ```
+- **Batch inference**
+  - Request:
+    ```
+    questions = ["Capital of Canada?", "Capital of USA?", "Capital of China?"]
+    status, results = triton.llm_batch_predict(
+        credentials=credentials,
+        model="accuracy",
+        prompt_list=questions,
+        temperature=0.7,
+    )
+    ```
+  - Response structure:
+    ```
+    status == 200
+    results == [
+        {"response": "The capital of Canada is Ottawa.", ...},
+        {"response": "The capital of the United States is Washington, D.C.", ...},
+        {"response": "The capital of China is Beijing.", ...},
+    ]
+    ```
+- **Embedding generation**
+  - Request:
+    ```
+    embedder.model.embed_query("Hello World")
+    ```
+  - Response:
+    ```
+    [
+        0.0079770684,
+        -0.0013341045,
+        0.0106224837,
+        ...  # 1024-dim float vector
+    ]
+    ```
+- **Vector DB ingestion & retrieval**
+  - Request to add:
+    ```
+    doc_hash = vector_db.add_document(
+        content=Path("Placing Slip GL - FINAL.pdf"),
+        source="Placing Slip GL - FINAL.pdf",
+        file_type=".pdf",
+    )
+    ```
+  - Retrieval response snippet:
+    ```
+    vector_db.generate_context(
+        document_hashes=[doc_hash],
+        prompt="What activities does the company perform?",
+        max_num_chunks=5,
+    )
+    # Returns concatenated chunk text, prefixed with chunk metadata strings.
+    ```
+- **Prompt builder + parser**
+  - Request:
+    ```
+    prompt = builder.build_prompt(..., inputs={"context": context, "question": question})
+    response = llm.llm_predict(credentials, model="accuracy", prompt=prompt, temperature=0.01)
+    parsed = parser.parse(response["response"])
+    ```
+  - Parsed response fields:
+    ```
+    parsed["answer"] -> consolidated answer text
+    parsed["reasoning"] -> explanation string
+    parsed["excerpts"] -> list of supporting quotes
+    parsed["citations"] -> list of citation metadata
+    ```
+- **Occupancy code helper**
+  - Request:
+    ```
+    finder = OccupancyFinder(triton=llm, credentials=credentials, vector_db=vector_db, model="llama3.3-70B-dev-tensorrtllm")
+    results = finder.process_company_activities()
+    ```
+  - Response sample:
+    ```
+    [
+        {
+            "major_class": "RETAIL",
+            "industry_code": "5513-30",
+            "description": "Repair Garage - mechanical repairs only ..."
+        },
+        ...
+    ]
+    ```
+
+3. Embeddings and Vector Database Operations
+--------------------------------------------
+1. Instantiate the embedding client:
+   - ```
+     from gen_ai_framework.processing.triton_embeddings import TritonEmbeddings
+     embedder = TritonEmbeddings(credentials=credentials)
+     vector = embedder.model.embed_query("sample text")
+     ```
+2. Create a persistent vector store:
+   - ```
+     from gen_ai_framework.indexing.vector_tools import GenAIVectorDB
+     from pathlib import Path
+     vector_db = GenAIVectorDB(embedder.model, persist_path=Path("vectordb"))
+     ```
+3. Load documents:
+   - `doc_hash = vector_db.add_document(content=Path("Placing Slip GL - FINAL.pdf"), source="Placing Slip GL - FINAL.pdf", file_type=".pdf")`
+   - `vector_db.list_documents()` returns hashes; store them for retrieval.
+   - `vector_db.get_document_contents(doc_hash)` streams chunked text for verification.
+4. Remove documents:
+   - `vector_db.delete_document(document_hash=doc_hash)` (first add any new files you want to delete, per the notebook example).
+5. Retrieve context for an LLM:
+   - ```
+     question = "What activities does the company perform?"
+     context = vector_db.generate_context(
+         document_hashes=[doc_hash],
+         prompt=question,
+         max_num_chunks=5,
+     )
+     ```
+   - Use the returned context when building prompts for conversions.
+
+4. Prompt Engineering and Response Parsing
+------------------------------------------
+- Build prompts with reusable templates:
+  - ```
+    from gen_ai_framework.prompting.templates import PromptBuilder, PromptLibrary
+    library = PromptLibrary()
+    builder = PromptBuilder(prompt_library=library)
+    prompt = builder.build_prompt(
+        build_settings={
+            "user_prompt": {"quotes": True, "reasoning": True, "citations": True},
+            "system_prompt": {"censor": False},
+        },
+        inputs={
+            "system_prompt": RAG_DIALOG_SYSTEM_PROMPT["content"],
+            "context": context,
+            "conversation_history": [],
+            "question": question,
+        },
+    )
+    ```
+- Parse LLM output for structured fields:
+  - ```
+    from gen_ai_framework.llm_response.response import ResponseParser
+    parser = ResponseParser()
+    parsed = parser.parse(response["response"])
+    ```
+  - Inspect `parsed["answer"]`, `parsed["reasoning"]`, `parsed["excerpts"]`, `parsed["citations"]`.
+- Keep warnings about unresolved placeholders (e.g., `DOCUMENT_NAME`, `CHUNK_NUMBER`) in mind; they are safe to ignore if placeholders are intentional.
+
+5. Aviva-Specific Occupancy Code Helper
+---------------------------------------
+- Use after you ingested documents and set up `llm = TritonInference()`:
+  - ```
+    from gen_ai_framework.utils.llm_aviva import OccupancyFinder
+    finder = OccupancyFinder(
+        triton=llm,
+        credentials=credentials,
+        vector_db=vector_db,
+        model="llama3.3-70B-dev-tensorrtllm",
+    )
+    results = finder.process_company_activities()
+    for r in results:
+        print(f"{r['major_class']} - {r['industry_code']}: {r['description']}")
+    ```
+- Expect progress bars (tqdm) and warnings about GPU monitoring; they are informational.
+
+6. Informatica XML ➜ dbt Workflow (Follow These 9 Steps)
+--------------------------------------------------------
+1. Open `powercenter_informatica_sample.xml`, locate `<MAPPING NAME="m_BROKER_GEN_STG_TO_CLIENT_DLY">`.
+2. Enumerate every `<TRANSFORMATION>` inside the mapping, capturing NAME and TYPE.
+3. Match each transformation to the dbt model listed in Section 8 (crosswalk).
+4. Mirror port names (`io_`, `o_`, `v_`) from XML to dbt column aliases and comments.
+5. Convert XML expressions verbatim into SQL (`IIF` ➜ `CASE`, default values ➜ `COALESCE`, lookup overrides ➜ inline SQL).
+6. Replace PowerCenter mapping variables (`$$P_CASL_Schema`, etc.) with dbt `var()` calls or env-driven config.
+7. For router branches, create one CTE per `<GROUP>`, apply the XML condition, and `UNION ALL` results in XML order.
+8. For mart targets, align the SELECT list with `<TARGETFIELD>` definitions and revert technical aliases to business names.
+9. Recreate PowerCenter constraints as dbt tests (`unique`, `not_null`, `relationships`).
+
+7. Business Entity Patterns (Generalise to Other XMLs)
+------------------------------------------------------
+- Communication Channel dimension: expect `CHANNEL_ID`, `CHANNEL_NAME`, `NAME`, `PARENT_CHANNEL`, `LAST_UPDATED_*`. Resolves channel metadata upstream of client loads.
+- Client master: keys on `CLIENT_ID`, dedupe by `(EMAIL_ADDRESS, CHANNEL_ID)`, includes contact and audit columns. Relies on resolved channel IDs before update/insert.
+- Client audit: mirrors client fields using router outputs (`o_EX_*` aliasing) to capture change history.
+- Control-plane/error audit: collects invalid email outcomes plus metadata (`CHANNEL_ID`, `EMAIL_SENT`, `ERROR_DESCRIPTION`, `SOURCE_NAME`, `CREATED_*`, `RECORD_DETAILS`).
+
+8. Transformation ➜ dbt Model Crosswalk
+---------------------------------------
+- Keep this table handy; left is XML transformation NAME, right is dbt file path.
+- `sq_STG_BROKER_GEN` → `output/models/int_sq_stg_broker_gen.sql`
+- `exp_CHANNEL_ID` → `output/models/int_exp_channel_id.sql`
+- `rtr_VAL_INVAL_GRPS` → `output/models/int_rtr_val_inval_grps.sql`
+- `srt_EMAIL_ID` → `output/models/int_srt_email_id.sql`
+- `agg_REMOVE_DUPS` → `output/models/int_agg_remove_dups.sql`
+- `lkp_CLIENT` → `output/models/int_lkp_client.sql`
+- `exp_INS_UPD` → `output/models/int_exp_ins_upd.sql`
+- `rtr_INS_UPD` → `output/models/int_rtr_ins_upd.sql`
+- `upd_CLIENT` → `output/models/int_upd_client.sql`
+- `sql_CLIENT_ID` → `output/models/int_sql_client_id.sql`
+- `exp_TIMESTAMP1` → `output/models/int_exp_timestamp1.sql`
+- Target `CLIENT` → `output/models/mart_client.sql`
+- Target `CLIENT_AUDIT_DETAILS` → `output/models/mart_client_audit_details.sql`
+- Target `COMMUNICATION_CHANNEL` → `output/models/mart_communication_channel.sql`
+- Target `CP_ERROR_AUDIT_DETAILS` → `output/models/mart_cp_error_audit_details.sql`
+
+9. Transformation Implementation Recipes
+----------------------------------------
+- Source Qualifier: select columns directly from staging refs; no business logic here.
+- Expression: translate each XML expression literally; keep alias casing.
+- Router: convert `<GROUP>` conditions to `WHERE` clauses, preserve group-specific aliases.
+- Sorter: honour `ISSORTKEY` ordering and direction in `ORDER BY`.
+- Aggregator: group on ports flagged `GROUPBY`; apply `MAX`/`MIN` etc. to other outputs.
+- Lookup: inline SQL overrides, parameterise schema via `var('casl_schema')`, and surface every `LOOKUP/RETURN/OUTPUT` port.
+- Update Strategy: filter rows needing updates/inserts; expose update flags so macros can issue merges.
+- SQL Procedure: replicate sequence or stored-proc behaviour using raw SQL supported by the target warehouse.
+- Mart Targets: rename intermediate aliases back to PowerCenter target columns, respecting XML ordering.
+
+10. Metadata, Variables, and Environment
+----------------------------------------
+- Map every `$$` variable to a dbt `var()` or environment entry. Document defaults in `.env` so LLMs can reuse them.
+- Honour XML `NULLABLE`, `PRECISION`, `SCALE` attributes with casts or validation tests.
+- Repository/folder metadata from the XML can populate dbt model `description` fields for lineage.
+
+11. Testing and Validation Checklist
+------------------------------------
+- `unique` test on `(EMAIL_ADDRESS, CHANNEL_ID)` wherever dedupe occurs.
+- `not_null` on `CLIENT_ID`, `CHANNEL_ID`, `EMAIL_ADDRESS`, and other `NOTNULL` ports.
+- `relationships` test between client tables and communication channels (`CHANNEL_ID`).
+- Router branch assertions: create boolean tests to ensure each branch’s condition still holds.
+- Log record counts before/after major transformations to detect drift.
+
+12. LLM Guardrails and Usage Tips
+---------------------------------
+- Never invent column or transformation names; use only what appears in the XML or referenced dbt files.
+- Before writing SQL, list required input/output ports to avoid missing aliases.
+- When unsure, quote the relevant XML snippet (from `powercenter_informatica_sample.xml`) in the response rather than guessing.
+- Include TODO comments instead of fabricating logic where detail is absent.
+- Leverage the Gen AI framework for experiments: fetch context via `vector_db`, craft prompts with `PromptBuilder`, then feed the conversion instructions above.
