@@ -16,6 +16,7 @@ from conversionAgent.imx_converter import convert_imx_to_json
 from conversionAgent.powercenter_graph import build_powercenter_graph
 from conversionAgent.imx_graph import build_imx_graph
 from conversionAgent.powercenter_llm import PowercenterLLMClient
+from conversionAgent.powercenter_llm_rag_wrapper import PowercenterLLMRAGWrapper
 from conversionAgent.imx_llm import ImxLLMClient
 from conversionAgent.powercenter_planner import (
     plan_models as plan_powercenter_models,
@@ -106,7 +107,18 @@ def _run_powercenter(
         return result
 
     specs = plan_powercenter_models(json_path, graph_path)
-    client = PowercenterLLMClient(model=llm_model, provider=llm_provider, target_platform=target_platform)
+
+    # Use RAG-enabled client for Triton provider, regular client for others
+    if llm_provider == "triton":
+        LOGGER.info("Using RAG-enabled Triton client")
+        client = PowercenterLLMRAGWrapper(
+            model=llm_model,
+            provider=llm_provider,
+            target_platform=target_platform,
+        )
+    else:
+        client = PowercenterLLMClient(model=llm_model, provider=llm_provider, target_platform=target_platform)
+
     generated = generate_powercenter_models(specs, client, models_dir)
     result["models_generated"] = len(generated)
     LOGGER.info("Generated %d PowerCenter-derived dbt models for %s", len(generated), target_platform)

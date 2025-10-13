@@ -1,0 +1,3051 @@
+{
+  "connectors": [
+    {
+      "fromfield": "o_EX_CHANNEL_ID3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "CHANNEL_ID",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EX_FNAME3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "FIRST_NAME",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EX_LNAME3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LAST_NAME",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_UPDATE_DATE3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LAST_UPDATED_TIMESTAMP",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EX_PHONE3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "PHONE_NUMBER",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EX_ADDRESS3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "ADDRESS",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EX_LANG_PREF3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LANGUAGE_PREFERENCE",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_USER_ID3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LAST_UPDATED_BY",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_UPD_CLIENT_ID3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "CLIENT_ID",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EX_EMAIL_ID3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "EMAIL_ADDRESS",
+      "toinstance": "tgt_CLIENT_AUDIT_DETAILS_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "CHANNEL_ID",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_EMAIL_SENT",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "EMAIL_SENT",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_ERROR_DESC",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "ERROR_DESCRIPTION",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_SOURCE_NAME",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "SOURCE_NAME",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_USERID",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "CREATED_BY",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_TIMESTAMP",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "CREATED_TIMESTAMP",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_RECORD_DETAILS",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "RECORD_DETAILS",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_EMAIL",
+      "frominstance": "exp_TIMESTAMP1",
+      "frominstancetype": "Expression",
+      "tofield": "EMAIL_ADDRESS",
+      "toinstance": "tgt_CP_ERROR_AUDIT_DETAILS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_FIRST_NAME",
+      "frominstance": "upd_CLIENT",
+      "frominstancetype": "Update Strategy",
+      "tofield": "FIRST_NAME",
+      "toinstance": "tgt_CLIENT_UPD",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_LAST_NAME",
+      "frominstance": "upd_CLIENT",
+      "frominstancetype": "Update Strategy",
+      "tofield": "LAST_NAME",
+      "toinstance": "tgt_CLIENT_UPD",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_USER_ID3",
+      "frominstance": "upd_CLIENT",
+      "frominstancetype": "Update Strategy",
+      "tofield": "LAST_UPDATED_BY",
+      "toinstance": "tgt_CLIENT_UPD",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_UPDATE_DATE3",
+      "frominstance": "upd_CLIENT",
+      "frominstancetype": "Update Strategy",
+      "tofield": "LAST_UPDATED_TIMESTAMP",
+      "toinstance": "tgt_CLIENT_UPD",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_UPD_CLIENT_ID",
+      "frominstance": "upd_CLIENT",
+      "frominstancetype": "Update Strategy",
+      "tofield": "CLIENT_ID",
+      "toinstance": "tgt_CLIENT_UPD",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_UPDATE_DATE1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "CREATE_TIMESTAMP",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_EMAIL_ID1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "EMAIL_ADDRESS",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_CLIENT_ID",
+      "frominstance": "sql_CLIENT_ID",
+      "frominstancetype": "Custom Transformation",
+      "tofield": "CLIENT_ID",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_UPDATE_DATE1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LAST_UPDATED_TIMESTAMP",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_USER_ID1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LAST_UPDATED_BY",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "CHANNEL_ID",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_FIRST_NAME1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "FIRST_NAME",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_LAST_NAME1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "LAST_NAME",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "o_USER_ID1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "CREATED_BY",
+      "toinstance": "tgt_CLIENT_INS",
+      "toinstancetype": "Target Definition"
+    },
+    {
+      "fromfield": "io_EMAIL",
+      "frominstance": "srt_EMAIL_ID",
+      "frominstancetype": "Sorter",
+      "tofield": "io_EMAIL",
+      "toinstance": "agg_REMOVE_DUPS",
+      "toinstancetype": "Aggregator"
+    },
+    {
+      "fromfield": "io_FIRST_NAME",
+      "frominstance": "srt_EMAIL_ID",
+      "frominstancetype": "Sorter",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "agg_REMOVE_DUPS",
+      "toinstancetype": "Aggregator"
+    },
+    {
+      "fromfield": "io_LAST_NAME",
+      "frominstance": "srt_EMAIL_ID",
+      "frominstancetype": "Sorter",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "agg_REMOVE_DUPS",
+      "toinstancetype": "Aggregator"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID",
+      "frominstance": "srt_EMAIL_ID",
+      "frominstancetype": "Sorter",
+      "tofield": "io_CHANNEL_ID",
+      "toinstance": "agg_REMOVE_DUPS",
+      "toinstancetype": "Aggregator"
+    },
+    {
+      "fromfield": "io_FIRST_NAME",
+      "frominstance": "agg_REMOVE_DUPS",
+      "frominstancetype": "Aggregator",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_LAST_NAME",
+      "frominstance": "agg_REMOVE_DUPS",
+      "frominstancetype": "Aggregator",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID",
+      "frominstance": "agg_REMOVE_DUPS",
+      "frominstancetype": "Aggregator",
+      "tofield": "io_CHANNEL_ID",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_EMAIL",
+      "frominstance": "agg_REMOVE_DUPS",
+      "frominstancetype": "Aggregator",
+      "tofield": "io_EMAIL_ID",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_EMAIL",
+      "frominstance": "agg_REMOVE_DUPS",
+      "frominstancetype": "Aggregator",
+      "tofield": "i_EMAIL_ID",
+      "toinstance": "lkp_CLIENT",
+      "toinstancetype": "Lookup Procedure"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID",
+      "frominstance": "agg_REMOVE_DUPS",
+      "frominstancetype": "Aggregator",
+      "tofield": "i_CHANNEL_ID",
+      "toinstance": "lkp_CLIENT",
+      "toinstancetype": "Lookup Procedure"
+    },
+    {
+      "fromfield": "io_FIRST_NAME",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_LAST_NAME",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EMAIL_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "io_EMAIL_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "io_CHANNEL_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_UPD_CLIENT_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_UPD_CLIENT_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_CHANNEL_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_CHANNEL_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_EMAIL_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_EMAIL_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_FNAME",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_FNAME",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_LNAME",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_LNAME",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_PHONE",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_PHONE",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_ADDRESS",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_ADDRESS",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_LANG_PREF",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_EX_LANG_PREF",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "o_UPDATE_DATE",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_UPDATE_DATE",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "o_CASL_SCHEMA",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_CASL_SCHEMA",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "o_USER_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "o_USER_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EX_SRC_REF_ID",
+      "frominstance": "exp_INS_UPD",
+      "frominstancetype": "Expression",
+      "tofield": "io_EX_SRC_REF_ID",
+      "toinstance": "rtr_INS_UPD",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "CLIENT_ID",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_UPD_CLIENT_ID",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "CHANNEL_ID",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_CHANNEL_ID",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "EMAIL_ADDRESS",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_EMAIL_ID",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "FIRST_NAME",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_FNAME",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "LAST_NAME",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_LNAME",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "PHONE_NUMBER",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_PHONE",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "ADDRESS",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_ADDRESS",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "LANGUAGE_PREFERENCE",
+      "frominstance": "lkp_CLIENT",
+      "frominstancetype": "Lookup Procedure",
+      "tofield": "io_EX_LANG_PREF",
+      "toinstance": "exp_INS_UPD",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_EMAIL3",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_EMAIL",
+      "toinstance": "exp_TIMESTAMP1",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID3",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_CHANNEL_ID",
+      "toinstance": "exp_TIMESTAMP1",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_VALID_EMAIL_IND3",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_ERROR_DESC",
+      "toinstance": "exp_TIMESTAMP1",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_RECORD_DETAILS3",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_RECORD_DETAILS",
+      "toinstance": "exp_TIMESTAMP1",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "o_CASL_SCHEMA1",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "i_CASL_SCHEMA",
+      "toinstance": "sql_CLIENT_ID",
+      "toinstancetype": "Custom Transformation"
+    },
+    {
+      "fromfield": "o_UPD_CLIENT_ID3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "o_UPD_CLIENT_ID",
+      "toinstance": "upd_CLIENT",
+      "toinstancetype": "Update Strategy"
+    },
+    {
+      "fromfield": "io_FIRST_NAME3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "upd_CLIENT",
+      "toinstancetype": "Update Strategy"
+    },
+    {
+      "fromfield": "io_LAST_NAME3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "upd_CLIENT",
+      "toinstancetype": "Update Strategy"
+    },
+    {
+      "fromfield": "o_UPDATE_DATE3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "o_UPDATE_DATE3",
+      "toinstance": "upd_CLIENT",
+      "toinstancetype": "Update Strategy"
+    },
+    {
+      "fromfield": "o_USER_ID3",
+      "frominstance": "rtr_INS_UPD",
+      "frominstancetype": "Router",
+      "tofield": "o_USER_ID3",
+      "toinstance": "upd_CLIENT",
+      "toinstancetype": "Update Strategy"
+    },
+    {
+      "fromfield": "VALID_IND",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "io_VALID_IND",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "CHANNEL_NAME",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "i_CHANNEL_NAME",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_LAST_NAME",
+      "frominstance": "exp_CHANNEL_ID",
+      "frominstancetype": "Expression",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "rtr_VAL_INVAL_GRPS",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "v_CHANNEL_ID",
+      "frominstance": "exp_CHANNEL_ID",
+      "frominstancetype": "Expression",
+      "tofield": "io_CHANNEL_ID",
+      "toinstance": "rtr_VAL_INVAL_GRPS",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_FIRST_NAME",
+      "frominstance": "exp_CHANNEL_ID",
+      "frominstancetype": "Expression",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "rtr_VAL_INVAL_GRPS",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_EMAIL",
+      "frominstance": "exp_CHANNEL_ID",
+      "frominstancetype": "Expression",
+      "tofield": "io_EMAIL",
+      "toinstance": "rtr_VAL_INVAL_GRPS",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "io_VALID_IND",
+      "frominstance": "exp_CHANNEL_ID",
+      "frominstancetype": "Expression",
+      "tofield": "io_VALID_EMAIL_IND",
+      "toinstance": "rtr_VAL_INVAL_GRPS",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "o_RECORD_DETAILS",
+      "frominstance": "exp_CHANNEL_ID",
+      "frominstancetype": "Expression",
+      "tofield": "io_RECORD_DETAILS",
+      "toinstance": "rtr_VAL_INVAL_GRPS",
+      "toinstancetype": "Router"
+    },
+    {
+      "fromfield": "EMAIL",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "io_EMAIL",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "FIRST_NAME",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "LAST_NAME",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "UNSUB_DATE",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "io_UNSUBSCRIBE_DATE",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "NAME",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "i_NAME",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "BROKERAGE_NAME",
+      "frominstance": "sq_STG_BROKER_GEN",
+      "frominstancetype": "Source Qualifier",
+      "tofield": "i_BROKERAGE_NAME",
+      "toinstance": "exp_CHANNEL_ID",
+      "toinstancetype": "Expression"
+    },
+    {
+      "fromfield": "io_FIRST_NAME1",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_FIRST_NAME",
+      "toinstance": "srt_EMAIL_ID",
+      "toinstancetype": "Sorter"
+    },
+    {
+      "fromfield": "io_LAST_NAME1",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_LAST_NAME",
+      "toinstance": "srt_EMAIL_ID",
+      "toinstancetype": "Sorter"
+    },
+    {
+      "fromfield": "io_EMAIL1",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_EMAIL",
+      "toinstance": "srt_EMAIL_ID",
+      "toinstancetype": "Sorter"
+    },
+    {
+      "fromfield": "io_CHANNEL_ID1",
+      "frominstance": "rtr_VAL_INVAL_GRPS",
+      "frominstancetype": "Router",
+      "tofield": "io_CHANNEL_ID",
+      "toinstance": "srt_EMAIL_ID",
+      "toinstancetype": "Sorter"
+    },
+    {
+      "fromfield": "EMAIL",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "EMAIL",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "FIRST_NAME",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "FIRST_NAME",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "LAST_NAME",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "LAST_NAME",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "SOURCE",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "SOURCE",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "PARENT_CHANNEL",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "PARENT_CHANNEL",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "CHANNEL_NAME",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "CHANNEL_NAME",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "BROKERAGE_NAME",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "BROKERAGE_NAME",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "NAME",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "NAME",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "UNSUB_DATE",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "UNSUB_DATE",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "VALID_IND",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "VALID_IND",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    },
+    {
+      "fromfield": "FILE_NAME",
+      "frominstance": "sc_STG_BROKER_GEN",
+      "frominstancetype": "Source Definition",
+      "tofield": "FILE_NAME",
+      "toinstance": "sq_STG_BROKER_GEN",
+      "toinstancetype": "Source Qualifier"
+    }
+  ],
+  "format": "powercenter",
+  "source_path": "/private/var/folders/1f/40x4y6jj50j__sh4662_d5r40000gn/T/inftodbt/0e140a06-8d1b-4661-adfb-a0154cb0233f/powercenter_informatica_sample.xml",
+  "sources": [
+    {
+      "businessname": "",
+      "databasetype": "Oracle",
+      "dbdname": "CASL_USER",
+      "description": "",
+      "name": "STG_BROKER_GEN",
+      "objectversion": "1",
+      "ownername": "CASL_USER",
+      "versionnumber": "1"
+    }
+  ],
+  "targets": [
+    {
+      "businessname": "",
+      "constraint": "",
+      "databasetype": "Oracle",
+      "description": "",
+      "name": "COMMUNICATION_CHANNEL",
+      "objectversion": "1",
+      "tableoptions": "",
+      "versionnumber": "2"
+    },
+    {
+      "businessname": "",
+      "constraint": "",
+      "databasetype": "Oracle",
+      "description": "",
+      "name": "CLIENT",
+      "objectversion": "1",
+      "tableoptions": "",
+      "versionnumber": "1"
+    },
+    {
+      "businessname": "",
+      "constraint": "",
+      "databasetype": "Oracle",
+      "description": "",
+      "name": "CLIENT_AUDIT_DETAILS",
+      "objectversion": "1",
+      "tableoptions": "",
+      "versionnumber": "1"
+    },
+    {
+      "businessname": "",
+      "constraint": "",
+      "databasetype": "Oracle",
+      "description": "",
+      "name": "CP_ERROR_AUDIT_DETAILS",
+      "objectversion": "1",
+      "tableoptions": "",
+      "versionnumber": "1"
+    }
+  ],
+  "transformations": [
+    {
+      "attributes": {
+        "Aggregator Data Cache Size": "Auto",
+        "Aggregator Index Cache Size": "Auto",
+        "Cache Directory": "$PMCacheDir",
+        "Sorted Input": "NO",
+        "Tracing Level": "Normal",
+        "Transformation Scope": "All Input"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_CHANNEL_ID",
+          "expressiontype": "GROUPBY",
+          "name": "io_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EMAIL",
+          "expressiontype": "GROUPBY",
+          "name": "io_EMAIL",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_FIRST_NAME",
+          "expressiontype": "GENERAL",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_LAST_NAME",
+          "expressiontype": "GENERAL",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "150",
+          "scale": "0"
+        }
+      ],
+      "name": "agg_REMOVE_DUPS",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Aggregator",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Case Sensitive String Comparison": "NO",
+        "Connection Information": "$Target",
+        "Decimal Separator": ".",
+        "Dynamic Lookup Cache": "NO",
+        "Insert Else Update": "NO",
+        "Lookup Data Cache Size": "Auto",
+        "Lookup Index Cache Size": "Auto",
+        "Lookup Sql Override": "SELECT \r\nCC.CHANNEL_ID as CHANNEL_ID,\r\ncoalesce(CC.NAME, 'NO_NAME') as NAME,\r\nCC.CHANNEL_NAME as CHANNEL_NAME \r\nFROM \r\n$$P_CASL_Schema.COMMUNICATION_CHANNEL CC\r\nWHERE CC.PARENT_CHANNEL = 'BROKER'",
+        "Lookup cache directory name": "$PMCacheDir",
+        "Lookup cache initialize": "NO",
+        "Lookup cache persistent": "NO",
+        "Lookup caching enabled": "YES",
+        "Lookup condition": "NAME = i_NAME AND CHANNEL_NAME = i_CHANNEL_NAME",
+        "Lookup policy on multiple match": "Use Any Value",
+        "Lookup source is static": "NO",
+        "Lookup table name": "COMMUNICATION_CHANNEL",
+        "Null ordering": "Null Is Highest Value",
+        "Output Old Value On Update": "NO",
+        "Pre-build lookup cache": "Auto",
+        "Re-cache from lookup source": "NO",
+        "Recache if Stale": "NO",
+        "Sorted Input": "NO",
+        "Source Type": "Database",
+        "Subsecond Precision": "6",
+        "Synchronize Dynamic Cache": "NO",
+        "Thousand Separator": "None",
+        "Tracing Level": "Normal",
+        "Update Dynamic Cache Condition": "TRUE",
+        "Update Else Insert": "NO"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_CHANNEL_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "decimal",
+          "defaultvalue": "",
+          "description": "",
+          "name": "CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "LOOKUP/RETURN/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "NAME",
+          "picturetext": "",
+          "porttype": "LOOKUP",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "CHANNEL_NAME",
+          "picturetext": "",
+          "porttype": "LOOKUP",
+          "precision": "100",
+          "scale": "0"
+        }
+      ],
+      "name": "lkp_COMMUNICATION_CHANNEL",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Lookup Procedure",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Tracing Level": "Normal"
+      },
+      "description": "This expression flags records for insert and update, generates existing client and casl id's and also returns CLIENT table details for populating CLIENT_AUDIT table.",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_FIRST_NAME",
+          "expressiontype": "GENERAL",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_LAST_NAME",
+          "expressiontype": "GENERAL",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "150",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EMAIL_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_EMAIL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_CHANNEL_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_UPD_CLIENT_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_UPD_CLIENT_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_CHANNEL_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_EMAIL_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_EMAIL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_FNAME",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_FNAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_LNAME",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_LNAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_PHONE",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_PHONE",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_ADDRESS",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_ADDRESS",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_LANG_PREF",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_LANG_PREF",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EX_SRC_REF_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_EX_SRC_REF_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "sysdate",
+          "expressiontype": "GENERAL",
+          "name": "o_UPDATE_DATE",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "29",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "$PMRepositoryUsername",
+          "expressiontype": "GENERAL",
+          "name": "o_USER_ID",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "$$P_CASL_Schema",
+          "expressiontype": "GENERAL",
+          "name": "o_CASL_SCHEMA",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        }
+      ],
+      "name": "exp_INS_UPD",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Expression",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Tracing Level": "Normal"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EMAIL",
+          "expressiontype": "GENERAL",
+          "name": "io_EMAIL",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_CHANNEL_ID",
+          "expressiontype": "GENERAL",
+          "name": "io_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "$PMRepositoryUserName",
+          "expressiontype": "GENERAL",
+          "name": "o_USERID",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "SYSDATE",
+          "expressiontype": "GENERAL",
+          "name": "o_TIMESTAMP",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "29",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "'NO'",
+          "expressiontype": "GENERAL",
+          "name": "o_EMAIL_SENT",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_ERROR_DESC",
+          "expressiontype": "GENERAL",
+          "name": "io_ERROR_DESC",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "'BROKER'",
+          "expressiontype": "GENERAL",
+          "name": "o_SOURCE_NAME",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_RECORD_DETAILS",
+          "expressiontype": "GENERAL",
+          "name": "io_RECORD_DETAILS",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "2000",
+          "scale": "0"
+        }
+      ],
+      "name": "exp_TIMESTAMP1",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Expression",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Auto_Commit": "FALSE",
+        "Class Name": "SQLPluginDriver",
+        "Connection_Type": "0",
+        "DB_Type": "2",
+        "Generate Transaction": "NO",
+        "Inputs Must Block": "NO",
+        "Is Active": "NO",
+        "Is Partitionable": "Across Grid",
+        "Is_Continue_On_Error_Selected": "FALSE",
+        "Is_Stats_Option_Selected": "FALSE",
+        "Language": "C++",
+        "Max_Out_Row_Count": "10000",
+        "Max_conn_pool": "10",
+        "Module Identifier": "sqltransform",
+        "Output Is Deterministic": "YES",
+        "Output Is Repeatable": "Based On Input Order",
+        "Preserves Data Set Boundary": "No",
+        "Requires Single Thread Per Partition": "NO",
+        "SQL_Mode": "0",
+        "SQL_Query": "SELECT ~i_CASL_SCHEMA~.CLIENT_SEQ.nextval FROM DUAL ;",
+        "Tracing Level": "Normal",
+        "Transformation Scope": "Row",
+        "Treat_DB_Conn_Failure_As_Fatal": "FALSE",
+        "Update Strategy Transformation": "NO",
+        "Use_conn_pool": "FALSE"
+      },
+      "componentversion": "1000000",
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "SQLInputs",
+          "name": "i_CASL_SCHEMA",
+          "outputgroup": "SQLInputs",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "SQLOutputs",
+          "name": "SQLError",
+          "outputgroup": "SQLOutputs",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "4096",
+          "scale": "0"
+        },
+        {
+          "datatype": "double",
+          "defaultvalue": "",
+          "description": "",
+          "group": "SQLOutputs",
+          "name": "o_CLIENT_ID",
+          "outputgroup": "SQLOutputs",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "15",
+          "scale": "0"
+        }
+      ],
+      "name": "sql_CLIENT_ID",
+      "objectversion": "1",
+      "reusable": "NO",
+      "templateid": "310800",
+      "templatename": "SQL Transform",
+      "type": "Custom Transformation",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Forward Rejected Rows": "YES",
+        "Tracing Level": "Normal",
+        "Update Strategy Expression": "DD_UPDATE"
+      },
+      "description": "Update Strategy to update CLIENT",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "o_UPD_CLIENT_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "150",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "name": "o_UPDATE_DATE3",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "29",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "o_USER_ID3",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        }
+      ],
+      "name": "upd_CLIENT",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Update Strategy",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Case Sensitive String Comparison": "NO",
+        "Connection Information": "$Target",
+        "Decimal Separator": ".",
+        "Dynamic Lookup Cache": "NO",
+        "Insert Else Update": "NO",
+        "Lookup Data Cache Size": "Auto",
+        "Lookup Index Cache Size": "Auto",
+        "Lookup Sql Override": "SELECT CLIENT.CLIENT_ID as CLIENT_ID, \r\nCLIENT.EMAIL_ADDRESS as EMAIL_ADDRESS,\r\nCLIENT.CHANNEL_ID as CHANNEL_ID,\r\nCLIENT.FIRST_NAME as FIRST_NAME, \r\nCLIENT.LAST_NAME as LAST_NAME, \r\nCLIENT.PHONE_NUMBER as PHONE_NUMBER, \r\nCLIENT.ADDRESS as ADDRESS, \r\nCLIENT.LANGUAGE_PREFERENCE as LANGUAGE_PREFERENCE\r\nFROM $$P_CASL_Schema.CLIENT",
+        "Lookup cache directory name": "$PMCacheDir",
+        "Lookup cache initialize": "NO",
+        "Lookup cache persistent": "NO",
+        "Lookup caching enabled": "YES",
+        "Lookup condition": "EMAIL_ADDRESS = i_EMAIL_ID AND CHANNEL_ID = i_CHANNEL_ID",
+        "Lookup policy on multiple match": "Use Any Value",
+        "Lookup source is static": "NO",
+        "Lookup table name": "CLIENT",
+        "Null ordering": "Null Is Highest Value",
+        "Output Old Value On Update": "NO",
+        "Pre-build lookup cache": "Auto",
+        "Re-cache from lookup source": "NO",
+        "Recache if Stale": "NO",
+        "Sorted Input": "NO",
+        "Source Type": "Database",
+        "Subsecond Precision": "6",
+        "Synchronize Dynamic Cache": "NO",
+        "Thousand Separator": "None",
+        "Tracing Level": "Normal",
+        "Update Dynamic Cache Condition": "TRUE",
+        "Update Else Insert": "NO"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_EMAIL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "name": "CLIENT_ID",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "EMAIL_ADDRESS",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "name": "CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "FIRST_NAME",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "LAST_NAME",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "PHONE_NUMBER",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "ADDRESS",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "LANGUAGE_PREFERENCE",
+          "picturetext": "",
+          "porttype": "LOOKUP/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        }
+      ],
+      "name": "lkp_CLIENT",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Lookup Procedure",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Tracing Level": "Normal"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EMAIL",
+          "expressiontype": "GENERAL",
+          "name": "io_EMAIL",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_FIRST_NAME",
+          "expressiontype": "GENERAL",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_LAST_NAME",
+          "expressiontype": "GENERAL",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "150",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_UNSUBSCRIBE_DATE",
+          "expressiontype": "GENERAL",
+          "name": "io_UNSUBSCRIBE_DATE",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "29",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_CHANNEL_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "255",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "name": "i_BROKERAGE_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "IIF(ISNULL(i_NAME),i_BROKERAGE_NAME,\r\ni_BROKERAGE_NAME||'-'||i_NAME\r\n)",
+          "expressiontype": "GENERAL",
+          "name": "v_NAME",
+          "picturetext": "",
+          "porttype": "LOCAL VARIABLE",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "expression": ":LKP.LKP_COMMUNICATION_CHANNEL(v_NAME,i_CHANNEL_NAME)",
+          "expressiontype": "GENERAL",
+          "name": "v_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_VALID_IND",
+          "expressiontype": "GENERAL",
+          "name": "io_VALID_IND",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "expression": "io_EMAIL||'|'||io_FIRST_NAME||'|'||io_LAST_NAME||'|'||io_UNSUBSCRIBE_DATE||'|'||i_NAME",
+          "expressiontype": "GENERAL",
+          "name": "o_RECORD_DETAILS",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "2000",
+          "scale": "0"
+        }
+      ],
+      "name": "exp_CHANNEL_ID",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Expression",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Case Sensitive": "YES",
+        "Distinct": "NO",
+        "Merge Only": "NO",
+        "Null Treated Low": "NO",
+        "Partitioning": "Order records for individual partitions",
+        "Sorter Cache Size": "Auto",
+        "Tracing Level": "Normal",
+        "Transformation Scope": "All Input",
+        "Work Directory": "$PMTempDir"
+      },
+      "description": "This sorter sorts records on EMAIL_ID",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "issortkey": "YES",
+          "name": "io_EMAIL",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0",
+          "sortdirection": "ASCENDING"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "issortkey": "YES",
+          "name": "io_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "10",
+          "scale": "0",
+          "sortdirection": "ASCENDING"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "issortkey": "NO",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0",
+          "sortdirection": "ASCENDING"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "issortkey": "NO",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "150",
+          "scale": "0",
+          "sortdirection": "ASCENDING"
+        }
+      ],
+      "name": "srt_EMAIL_ID",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Sorter",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Tracing Level": "Normal"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "150",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_EMAIL",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_VALID_EMAIL_IND",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_RECORD_DETAILS",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "2000",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "VALID_GRP",
+          "name": "io_FIRST_NAME1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_FIRST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "VALID_GRP",
+          "name": "io_LAST_NAME1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "150",
+          "ref_field": "io_LAST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "VALID_GRP",
+          "name": "io_EMAIL1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_EMAIL",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "VALID_GRP",
+          "name": "io_CHANNEL_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "io_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "VALID_GRP",
+          "name": "io_VALID_EMAIL_IND1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "io_VALID_EMAIL_IND",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "VALID_GRP",
+          "name": "io_RECORD_DETAILS1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "2000",
+          "ref_field": "io_RECORD_DETAILS",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INVALID_GRP",
+          "name": "io_FIRST_NAME3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_FIRST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INVALID_GRP",
+          "name": "io_LAST_NAME3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "150",
+          "ref_field": "io_LAST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INVALID_GRP",
+          "name": "io_EMAIL3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_EMAIL",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INVALID_GRP",
+          "name": "io_CHANNEL_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "io_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INVALID_GRP",
+          "name": "io_VALID_EMAIL_IND3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "io_VALID_EMAIL_IND",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INVALID_GRP",
+          "name": "io_RECORD_DETAILS3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "2000",
+          "ref_field": "io_RECORD_DETAILS",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_FIRST_NAME2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_FIRST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_LAST_NAME2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "150",
+          "ref_field": "io_LAST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_EMAIL2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_EMAIL",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_CHANNEL_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "io_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_VALID_EMAIL_IND2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "io_VALID_EMAIL_IND",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_RECORD_DETAILS2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "2000",
+          "ref_field": "io_RECORD_DETAILS",
+          "scale": "0"
+        }
+      ],
+      "name": "rtr_VAL_INVAL_GRPS",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Router",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Tracing Level": "Normal"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "150",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_EMAIL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_UPD_CLIENT_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_CHANNEL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_EMAIL_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_FNAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_LNAME",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_PHONE",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_ADDRESS",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_EX_LANG_PREF",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "io_EX_SRC_REF_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_UPDATE_DATE",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "29",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_CASL_SCHEMA",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "10",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "INPUT",
+          "name": "o_USER_ID",
+          "picturetext": "",
+          "porttype": "INPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "io_FIRST_NAME1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_FIRST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "io_LAST_NAME1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "150",
+          "ref_field": "io_LAST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "io_EMAIL_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_EMAIL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "io_CHANNEL_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "io_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_UPD_CLIENT_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_UPD_CLIENT_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_CHANNEL_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_EX_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_EMAIL_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "o_EX_EMAIL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_FNAME1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_EX_FNAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_LNAME1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_EX_LNAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_PHONE1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "o_EX_PHONE",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_ADDRESS1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "o_EX_ADDRESS",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_EX_LANG_PREF1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_EX_LANG_PREF",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "io_EX_SRC_REF_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "io_EX_SRC_REF_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_UPDATE_DATE1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "29",
+          "ref_field": "o_UPDATE_DATE",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_CASL_SCHEMA1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_CASL_SCHEMA",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "NEW_CLIENT_GRP",
+          "name": "o_USER_ID1",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_USER_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "io_FIRST_NAME3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_FIRST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "io_LAST_NAME3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "150",
+          "ref_field": "io_LAST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "io_EMAIL_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_EMAIL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "io_CHANNEL_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "io_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_UPD_CLIENT_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_UPD_CLIENT_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_CHANNEL_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_EX_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_EMAIL_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "o_EX_EMAIL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_FNAME3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_EX_FNAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_LNAME3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_EX_LNAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_PHONE3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "o_EX_PHONE",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_ADDRESS3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "o_EX_ADDRESS",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_EX_LANG_PREF3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_EX_LANG_PREF",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "io_EX_SRC_REF_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "io_EX_SRC_REF_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_UPDATE_DATE3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "29",
+          "ref_field": "o_UPDATE_DATE",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_CASL_SCHEMA3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_CASL_SCHEMA",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "EXISTING_CLINT_GRP",
+          "name": "o_USER_ID3",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_USER_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_FIRST_NAME2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_FIRST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_LAST_NAME2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "150",
+          "ref_field": "io_LAST_NAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_EMAIL_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "io_EMAIL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_CHANNEL_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "io_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_UPD_CLIENT_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_UPD_CLIENT_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "integer",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_CHANNEL_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_EX_CHANNEL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_EMAIL_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "o_EX_EMAIL_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_FNAME2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_EX_FNAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_LNAME2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_EX_LNAME",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_PHONE2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "o_EX_PHONE",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_ADDRESS2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "100",
+          "ref_field": "o_EX_ADDRESS",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_EX_LANG_PREF2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_EX_LANG_PREF",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "io_EX_SRC_REF_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "20",
+          "ref_field": "io_EX_SRC_REF_ID",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_UPDATE_DATE2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "29",
+          "ref_field": "o_UPDATE_DATE",
+          "scale": "9"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_CASL_SCHEMA2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "10",
+          "ref_field": "o_CASL_SCHEMA",
+          "scale": "0"
+        },
+        {
+          "datatype": "string",
+          "defaultvalue": "",
+          "description": "",
+          "group": "DEFAULT1",
+          "name": "o_USER_ID2",
+          "picturetext": "",
+          "porttype": "OUTPUT",
+          "precision": "50",
+          "ref_field": "o_USER_ID",
+          "scale": "0"
+        }
+      ],
+      "name": "rtr_INS_UPD",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Router",
+      "versionnumber": "1"
+    },
+    {
+      "attributes": {
+        "Is Partitionable": "NO",
+        "Number Of Sorted Ports": "0",
+        "Output is deterministic": "NO",
+        "Output is repeatable": "Never",
+        "Select Distinct": "NO",
+        "Tracing Level": "Normal"
+      },
+      "description": "",
+      "fields": [
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "EMAIL",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "FIRST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "100",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "LAST_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "150",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "SOURCE",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "PARENT_CHANNEL",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "CHANNEL_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "255",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "BROKERAGE_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "50",
+          "scale": "0"
+        },
+        {
+          "datatype": "date/time",
+          "defaultvalue": "",
+          "description": "",
+          "name": "UNSUB_DATE",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "29",
+          "scale": "9"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "VALID_IND",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "20",
+          "scale": "0"
+        },
+        {
+          "datatype": "nstring",
+          "defaultvalue": "",
+          "description": "",
+          "name": "FILE_NAME",
+          "picturetext": "",
+          "porttype": "INPUT/OUTPUT",
+          "precision": "255",
+          "scale": "0"
+        }
+      ],
+      "name": "sq_STG_BROKER_GEN",
+      "objectversion": "1",
+      "reusable": "NO",
+      "type": "Source Qualifier",
+      "versionnumber": "1"
+    }
+  ]
+}
