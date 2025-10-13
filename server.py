@@ -23,6 +23,7 @@ from conversionAgent.powercenter_planner import (
     generate_models as generate_powercenter_models,
 )
 from conversionAgent.powercenter_report_generator import generate_powercenter_report
+from conversionAgent.accuracy_scorer import calculate_conversion_accuracy, get_accuracy_report_dict
 from conversionAgent.imx_planner import (
     plan_models as plan_imx_models,
     generate_models as generate_imx_models,
@@ -66,6 +67,7 @@ class ConversionResponse(BaseModel):
     graph_path: Optional[str] = None
     models_generated: Optional[int] = None
     report_path: Optional[str] = None
+    accuracy_score: Optional[dict] = None
 
 
 def _ensure_dirs(base_dir: Path) -> tuple[Path, Path, Path]:
@@ -100,6 +102,7 @@ def _run_powercenter(
         "graph_path": str(graph_path),
         "models_generated": 0,
         "report_path": None,
+        "accuracy_score": None,
     }
 
     if skip_llm:
@@ -123,10 +126,20 @@ def _run_powercenter(
     result["models_generated"] = len(generated)
     LOGGER.info("Generated %d PowerCenter-derived dbt models for %s", len(generated), target_platform)
 
+    # Generate report
     report_path = output_dir / "reports" / f"{xml_path.stem}_powercenter_report.md"
     generate_powercenter_report(xml_path, models_dir, report_path)
     result["report_path"] = str(report_path)
     LOGGER.info("PowerCenter report saved to %s", report_path)
+
+    # Calculate accuracy score
+    try:
+        accuracy = calculate_conversion_accuracy(xml_path, json_path, models_dir, target_platform or "snowflake")
+        result["accuracy_score"] = get_accuracy_report_dict(accuracy)
+        LOGGER.info("Accuracy score calculated: %.1f%%", accuracy.total_score)
+    except Exception as e:
+        LOGGER.warning("Failed to calculate accuracy score: %s", e)
+        result["accuracy_score"] = None
 
     return result
 
@@ -262,6 +275,7 @@ async def convert_xml(
             graph_path=result.get("graph_path"),
             models_generated=result.get("models_generated"),
             report_path=result.get("report_path"),
+            accuracy_score=result.get("accuracy_score"),
         )
 
     except Exception as e:

@@ -24,13 +24,30 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
   });
   const [workflowStage, setWorkflowStage] = useState(-1);
   const [workflowStages, setWorkflowStages] = useState([]);
+  const [accuracyScore, setAccuracyScore] = useState(null);
+  const [reportContent, setReportContent] = useState(null);
+  const [activeTab, setActiveTab] = useState('models'); // 'models', 'accuracy', 'report'
+  const [xmlLineCount, setXmlLineCount] = useState(0);
 
-  const handleFileUpload = (files) => {
-    const newFiles = Array.from(files).map(file => ({
-      name: file.name,
-      size: file.size,
-      file: file,
-      id: Date.now() + Math.random()
+  const handleFileUpload = async (files) => {
+    const newFiles = await Promise.all(Array.from(files).map(async (file) => {
+      // Count lines in XML file
+      if (file.name.endsWith('.xml') || file.name.endsWith('.xmt')) {
+        try {
+          const text = await file.text();
+          const lines = text.split('\n').length;
+          setXmlLineCount(lines);
+        } catch (err) {
+          console.error('Error counting lines:', err);
+        }
+      }
+
+      return {
+        name: file.name,
+        size: file.size,
+        file: file,
+        id: Date.now() + Math.random()
+      };
     }));
     setUploadedFiles([...uploadedFiles, ...newFiles]);
   };
@@ -107,6 +124,27 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
 
           // Store the job ID for later use
           setJobId(response.job_id);
+
+          // Store accuracy score and report path
+          if (response.accuracy_score) {
+            setAccuracyScore(response.accuracy_score);
+            // Auto-switch to accuracy tab after conversion
+            setTimeout(() => setActiveTab('accuracy'), 1000);
+          }
+
+          // Load report content if available
+          if (response.report_path) {
+            try {
+              // Extract relative path from full path
+              const reportRelPath = response.report_path.split('/output/')[1];
+              if (reportRelPath) {
+                const reportResponse = await readModelFile(response.job_id, reportRelPath);
+                setReportContent(reportResponse.content);
+              }
+            } catch (reportError) {
+              console.error('Error loading report:', reportError);
+            }
+          }
 
           // Update the final stage
           if (!conversionSettings.skip_llm) {
@@ -547,59 +585,268 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
                 </div>
               </div>
             )}
+
           </div>
 
-          {/* Right Panel - Monaco Editor */}
+          {/* Right Panel - Main Content with Tabs */}
           <div className="lg:col-span-2">
             <div className={`rounded-xl shadow-2xl overflow-hidden h-[calc(100vh-12rem)] transition-all animate-fade-in ${
               darkMode ? 'bg-slate-800/80 backdrop-blur-lg' : 'bg-white'
             }`}>
-              <div className={`px-6 py-4 border-b flex items-center justify-between ${
-                darkMode ? 'border-slate-700 bg-slate-700/50' : 'border-gray-200 bg-gray-50'
-              }`}>
-                <h2 className={`text-lg font-semibold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-                  {selectedModel ? selectedModel.name : 'DBT Model Editor'}
-                </h2>
-                {selectedModel && (
+              {/* Tab Navigation */}
+              <div className={`border-b ${darkMode ? 'border-slate-700' : 'border-gray-200'}`}>
+                <div className="flex">
                   <button
-                    onClick={handleDownloadModel}
-                    className={`px-4 py-2 rounded-lg flex items-center space-x-2 transition-all ${
-                      darkMode
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                        : 'bg-blue-500 hover:bg-blue-600 text-white'
+                    onClick={() => setActiveTab('models')}
+                    className={`px-6 py-4 font-medium transition-all ${
+                      activeTab === 'models'
+                        ? darkMode
+                          ? 'bg-slate-700/50 text-white border-b-2 border-blue-500'
+                          : 'bg-gray-50 text-gray-900 border-b-2 border-blue-500'
+                        : darkMode
+                          ? 'text-gray-400 hover:text-gray-200'
+                          : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
-                    <FiDownload size={16} />
-                    <span>Download</span>
+                    <div className="flex items-center space-x-2">
+                      <FiCode size={18} />
+                      <span>DBT Models</span>
+                      {dbtModels.length > 0 && (
+                        <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
+                          darkMode ? 'bg-slate-600' : 'bg-gray-200'
+                        }`}>
+                          {dbtModels.length}
+                        </span>
+                      )}
+                    </div>
                   </button>
-                )}
+
+                  {accuracyScore && (
+                    <button
+                      onClick={() => setActiveTab('accuracy')}
+                      className={`px-6 py-4 font-medium transition-all ${
+                        activeTab === 'accuracy'
+                          ? darkMode
+                            ? 'bg-slate-700/50 text-white border-b-2 border-blue-500'
+                            : 'bg-gray-50 text-gray-900 border-b-2 border-blue-500'
+                          : darkMode
+                            ? 'text-gray-400 hover:text-gray-200'
+                            : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2">
+                 
+                        <span>Accuracy Score</span>
+                        <span className={`ml-2 px-2 py-0.5 rounded-full text-xs font-bold ${
+                          accuracyScore.total_score >= 90 ? 'bg-green-500 text-white' :
+                          accuracyScore.total_score >= 80 ? 'bg-blue-500 text-white' :
+                          accuracyScore.total_score >= 70 ? 'bg-yellow-500 text-white' :
+                          'bg-red-500 text-white'
+                        }`}>
+                          {accuracyScore.total_score.toFixed(0)}%
+                        </span>
+                      </div>
+                    </button>
+                  )}
+
+                  {reportContent && (
+                    <button
+                      onClick={() => setActiveTab('report')}
+                      className={`px-6 py-4 font-medium transition-all ${
+                        activeTab === 'report'
+                          ? darkMode
+                            ? 'bg-slate-700/50 text-white border-b-2 border-blue-500'
+                            : 'bg-gray-50 text-gray-900 border-b-2 border-blue-500'
+                          : darkMode
+                            ? 'text-gray-400 hover:text-gray-200'
+                            : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2">
+                        <FiFile size={18} />
+                        <span>Report</span>
+                      </div>
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <div className="h-[calc(100%-4rem)]">
-                {selectedModel ? (
-                  <Editor
-                    height="100%"
-                    defaultLanguage="sql"
-                    value={selectedModel.content}
-                    theme={darkMode ? 'vs-dark' : 'light'}
-                    options={{
-                      minimap: { enabled: true },
-                      fontSize: 14,
-                      lineNumbers: 'on',
-                      roundedSelection: true,
-                      scrollBeyondLastLine: false,
-                      readOnly: false,
-                      automaticLayout: true,
-                      padding: { top: 16, bottom: 16 },
-                    }}
-                  />
-                ) : (
-                  <div className={`h-full flex items-center justify-center ${
-                    darkMode ? 'text-gray-400' : 'text-gray-500'
-                  }`}>
-                    <div className="text-center space-y-4">
-                      <FiCode size={64} className="mx-auto opacity-50" />
-                      <p className="text-lg">Upload XML files and generate DBT models to see them here</p>
+              {/* Tab Header with Actions */}
+              {activeTab === 'models' && (
+                <div className={`px-6 py-4 border-b flex items-center justify-between ${
+                  darkMode ? 'border-slate-700 bg-slate-700/50' : 'border-gray-200 bg-gray-50'
+                }`}>
+                  <h2 className={`text-lg font-semibold ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                    {selectedModel ? selectedModel.name : 'DBT Model Editor'}
+                  </h2>
+                  {selectedModel && (
+                    <button
+                      onClick={handleDownloadModel}
+                      className={`px-4 py-2 rounded-lg flex items-center space-x-2 transition-all ${
+                        darkMode
+                          ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                          : 'bg-blue-500 hover:bg-blue-600 text-white'
+                      }`}
+                    >
+                      <FiDownload size={16} />
+                      <span>Download</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Tab Content */}
+              <div className="h-[calc(100%-8rem)] overflow-auto">
+                {activeTab === 'models' && (
+                  selectedModel ? (
+                    <Editor
+                      height="100%"
+                      defaultLanguage="sql"
+                      value={selectedModel.content}
+                      theme={darkMode ? 'vs-dark' : 'light'}
+                      options={{
+                        minimap: { enabled: true },
+                        fontSize: 14,
+                        lineNumbers: 'on',
+                        roundedSelection: true,
+                        scrollBeyondLastLine: false,
+                        readOnly: false,
+                        automaticLayout: true,
+                        padding: { top: 16, bottom: 16 },
+                      }}
+                    />
+                  ) : (
+                    <div className={`h-full flex items-center justify-center ${
+                      darkMode ? 'text-gray-400' : 'text-gray-500'
+                    }`}>
+                      <div className="text-center space-y-4">
+                        <FiCode size={64} className="mx-auto opacity-50" />
+                        <p className="text-lg">Upload XML files and generate DBT models to see them here</p>
+                      </div>
+                    </div>
+                  )
+                )}
+
+                {activeTab === 'accuracy' && accuracyScore && (
+                  <div className="p-8">
+                    {/* Disclaimers */}
+                    <div className={`mb-6 p-4 rounded-lg border ${
+                      darkMode ? 'bg-yellow-900/20 border-yellow-700' : 'bg-yellow-50 border-yellow-200'
+                    }`}>
+                      <div className="flex items-start space-x-3">
+                        <FiAlertCircle className="text-yellow-600 mt-1 flex-shrink-0" size={20} />
+                        <div className={`text-sm ${darkMode ? 'text-yellow-200' : 'text-yellow-800'}`}>
+                          <p className="font-semibold mb-2">Important Notes:</p>
+                          <ul className="list-disc list-inside space-y-1">
+                            {xmlLineCount > 5000 && (
+                              <li>Your XML file has <strong>{xmlLineCount.toLocaleString()} lines</strong>. Files larger than 5,000 lines may have some inaccuracies in conversion.</li>
+                            )}
+                            <li>Human intervention will be needed to resolve runtime errors, particularly typos in variable names and field references.</li>
+                            <li>Please review and test generated SQL before deploying to production.</li>
+                            <li>The accuracy score is an estimate based on structural completeness, not semantic correctness.</li>
+                            <li>Please make sure to use the contents between "-- LLM SUGGESTION START" and "-- LLM SUGGESTION END " </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Overall Score Card */}
+                    <div className={`p-8 rounded-xl mb-8 shadow-lg ${
+                      accuracyScore.total_score >= 90 ? darkMode ? 'bg-green-900/30 border-2 border-green-600' : 'bg-green-100 border-2 border-green-500' :
+                      accuracyScore.total_score >= 80 ? darkMode ? 'bg-blue-900/30 border-2 border-blue-600' : 'bg-blue-100 border-2 border-blue-500' :
+                      accuracyScore.total_score >= 70 ? darkMode ? 'bg-yellow-900/30 border-2 border-yellow-600' : 'bg-yellow-100 border-2 border-yellow-500' :
+                      darkMode ? 'bg-red-900/30 border-2 border-red-600' : 'bg-red-100 border-2 border-red-500'
+                    }`}>
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-6xl font-bold mb-2">{accuracyScore.total_score.toFixed(1)}%</div>
+                          <div className="text-2xl font-semibold mb-2">{accuracyScore.grade}</div>
+                          <div className={`text-lg ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                            {accuracyScore.summary}
+                          </div>
+                        </div>
+                        <div className="text-8xl opacity-20">
+                          {accuracyScore.total_score >= 90 ? '' :
+                           accuracyScore.total_score >= 80 ? '' :
+                           accuracyScore.total_score >= 70 ? '⚠️' : '❌'}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Detailed Breakdown Table */}
+                    <div className={`rounded-xl overflow-hidden border ${
+                      darkMode ? 'border-slate-700' : 'border-gray-200'
+                    }`}>
+                      <table className="w-full">
+                        <thead className={darkMode ? 'bg-slate-700' : 'bg-gray-100'}>
+                          <tr>
+                            <th className={`text-left py-4 px-6 font-semibold ${darkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                              Parameter
+                            </th>
+                            <th className={`text-center py-4 px-6 font-semibold ${darkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                              Score
+                            </th>
+                            <th className={`text-left py-4 px-6 font-semibold ${darkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                              Details & Justification
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {accuracyScore.breakdown.map((item, idx) => (
+                            <tr key={idx} className={`border-t ${darkMode ? 'border-slate-700' : 'border-gray-200'} ${
+                              darkMode ? 'hover:bg-slate-700/30' : 'hover:bg-gray-50'
+                            }`}>
+                              <td className={`py-4 px-6 font-medium ${darkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                                <div className="flex items-center space-x-2">
+                                  <span className="text-2xl">
+                                    {item.percentage >= 90 ? '' :
+                                     item.percentage >= 70 ? '' :
+                                     item.percentage >= 50 ? '' : ''}
+                                  </span>
+                                  <span>{item.parameter}</span>
+                                </div>
+                              </td>
+                              <td className="py-4 px-6 text-center">
+                                <div className="flex flex-col items-center">
+                                  <span className={`text-2xl font-bold ${
+                                    item.percentage >= 90 ? 'text-green-600 dark:text-green-400' :
+                                    item.percentage >= 70 ? 'text-blue-600 dark:text-blue-400' :
+                                    item.percentage >= 50 ? 'text-yellow-600 dark:text-yellow-400' :
+                                    'text-red-600 dark:text-red-400'
+                                  }`}>
+                                    {item.score.toFixed(1)}<span className="text-lg">/{item.max_score.toFixed(1)}</span>
+                                  </span>
+                                  <span className={`text-sm font-semibold ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                                    ({item.percentage.toFixed(0)}%)
+                                  </span>
+                                </div>
+                              </td>
+                              <td className={`py-4 px-6 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                                <div className="space-y-2">
+                                  <div className="font-medium">{item.details}</div>
+                                  <div className={`text-sm italic ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                                    {item.justification}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'report' && reportContent && (
+                  <div className="p-8">
+                    <div className={`prose ${darkMode ? 'prose-invert' : ''} max-w-none`}>
+                      <div className={`p-6 rounded-lg font-mono text-sm leading-relaxed ${
+                        darkMode ? 'bg-slate-900' : 'bg-gray-50'
+                      }`}>
+                        <pre className={`whitespace-pre-wrap ${darkMode ? 'text-gray-300' : 'text-gray-800'}`}>
+                          {reportContent}
+                        </pre>
+                      </div>
                     </div>
                   </div>
                 )}
